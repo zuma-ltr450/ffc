@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fofocas Anônimas 🤫</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for theming */
+        :root {
+            --primary-color: #ff4757; /* Vibrant Red */
+            --primary-dark-variant: #cc3946; /* Slightly darker red for hover */
+            --secondary-color: #ffe082; /* Soft Yellow */
+            --text-color-light: #333;
+            --text-color-dark: #f1f1f1;
+            --bg-color-light: #f5f5f5;
+            --bg-color-dark: #1e1e1e;
+            --card-bg-light: #ffffff;
+            --card-bg-dark: #2c2c2c;
+            --gossip-bg-light: #f8f9fa;
+            --gossip-bg-dark: #383838;
+            --border-color-light: #e0e0e0;
+            --border-color-dark: #444;
+            --placeholder-color-light: #888;
+            --placeholder-color-dark: #aaa;
+            --shadow-light: rgba(0,0,0,0.15);
+            --shadow-dark: rgba(0,0,0,0.3);
+            --info-color: #ffc107; /* Warning yellow */
+        }
+
+        /* Dark Mode overrides */
+        body.dark-mode {
+            --primary-color: #ff6b81;
+            --primary-dark-variant: #dd5a70;
+            --secondary-color: #4a4a4a;
+            --text-color: var(--text-color-dark);
+            --bg-color: var(--bg-color-dark);
+            --card-bg: var(--card-bg-dark);
+            --gossip-bg: var(--gossip-bg-dark);
+            --border-color: var(--border-color-dark);
+            --placeholder-color: var(--placeholder-color-dark);
+            --shadow: var(--shadow-dark);
+        }
+
+        /* Default (Light Mode) variables */
+        body:not(.dark-mode) {
+            --text-color: var(--text-color-light);
+            --bg-color: var(--bg-color-light);
+            --card-bg: var(--card-bg-light);
+            --gossip-bg: var(--gossip-bg-light);
+            --border-color: var(--border-color-light);
+            --placeholder-color: var(--placeholder-color-light);
+            --shadow: var(--shadow-light);
+        }
+
+        /* Base styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh; /* Full viewport height */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align to top */
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px var(--shadow);
+            transition: background 0.3s ease;
+            margin-top: 20px; /* Give some space from the top */
+        }
+
+        /* Top Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px; /* Space between items on wrap */
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px; /* Space between buttons */
+            flex-wrap: wrap; /* Allow buttons to wrap */
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin: 0; /* Reset margin */
+            text-align: center;
+            flex-grow: 1; /* Allow heading to take available space */
+        }
+
+        .theme-toggle, .logout-button {
+            background: none;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+        }
+
+        .theme-toggle:hover, .logout-button:hover {
+            background: var(--primary-color);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle:active, .logout-button:active {
+            transform: translateY(0);
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background-color: var(--secondary-color);
+            padding: 15px;
+            border-left: 5px solid var(--info-color);
+            border-radius: 6px;
+            font-size: 0.95em;
+            margin-bottom: 25px;
+            color: var(--text-color);
+            line-height: 1.5;
+        }
+
+        /* Form */
+        form {
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: var(--text-color);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            font-size: 1em;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            resize: vertical;
+            margin-bottom: 8px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+        }
+
+        textarea::placeholder {
+            color: var(--placeholder-color);
+            opacity: 0.7;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.2);
+        }
+
+        .char-count {
+            font-size: 0.85em;
+            color: var(--text-color);
+            text-align: right;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        button[type="submit"] {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 6px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 100%;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--primary-dark-variant);
+            transform: translateY(-2px);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        /* Gossip List */
+        .gossip-list {
+            margin-top: 30px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 25px;
+        }
+
+        .gossip {
+            background-color: var(--gossip-bg);
+            border-left: 5px solid var(--primary-color); /* Stronger border */
+            border-radius: 8px; /* Slightly more rounded */
+            padding: 18px 25px; /* More padding */
+            margin-bottom: 20px;
+            position: relative;
+            transition: background-color 0.3s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        }
+
+        .gossip:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        .gossip::before {
+            content: "❝";
+            font-size: 55px; /* Larger quote */
+            position: absolute;
+            top: 5px;
+            left: 15px;
+            color: var(--primary-color);
+            opacity: 0.1;
+            line-height: 1;
+            z-index: 0; /* Ensure it's behind text */
+        }
+
+        .gossip-content {
+            margin-left: 50px; /* Adjusted for larger quote */
+            white-space: pre-wrap;
+            font-size: 1.15em; /* Slightly larger text */
+            line-height: 1.6;
+            color: var(--text-color);
+            position: relative; /* Create new stacking context */
+            z-index: 1;
+        }
+
+        .timestamp {
+            font-size: 0.8em;
+            color: #999;
+            text-align: right;
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border-color);
+            opacity: 0.9;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.2em; /* Bigger icon */
+            cursor: pointer;
+            color: #aaa;
+            transition: color 0.2s ease, transform 0.2s ease;
+            z-index: 2; /* Ensure it's clickable */
+        }
+
+        .delete-btn:hover {
+            color: var(--primary-color);
+            transform: scale(1.15);
+        }
+
+        .delete-btn:active {
+            transform: scale(1.0);
+        }
+
+        .gossip-list .empty-state {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            padding: 30px 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .toast {
+            background-color: #333;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.success {
+            background-color: #28a745; /* Green */
+        }
+
+        .toast.error {
+            background-color: #dc3545; /* Red */
+        }
+
+        /* Media Queries for responsiveness */
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            h1 {
+                font-size: 2em;
+                margin-bottom: 15px;
+            }
+
+            .header-actions {
+                width: 100%; /* Make buttons take full width */
+                justify-content: space-around; /* Distribute them */
+            }
+            .theme-toggle, .logout-button {
+                width: 48%; /* Adjust width to fit two buttons in a row */
+                justify-content: center; /* Center content in button */
+                margin: 0; /* Remove extra margin */
+            }
+
+
+            button[type="submit"] {
+                padding: 12px 20px;
+                font-size: 1em;
+            }
+
+            .gossip-content {
+                margin-left: 35px;
+                font-size: 1.05em;
+            }
+
+            .gossip::before {
+                font-size: 45px;
+                top: 8px;
+                left: 10px;
+            }
+
+            .delete-btn {
+                font-size: 1em;
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="top-bar">
+            <h1>🤫 Fofocas Anônimas</h1>
+            <div class="header-actions">
+                <button class="theme-toggle" id="toggleTheme" aria-label="Alternar Modo Escuro/Claro">🌙 Modo Escuro</button>
+                <button class="logout-button" id="logoutButton" aria-label="Sair do Site">🚪 Sair</button>
+            </div>
+        </div>
+
+        <div class="disclaimer" role="alert">
+            ⚠️ Este é um espaço para compartilhamento anônimo. Lembre-se: fofocas podem machucar pessoas. Use com responsabilidade. Todas as postagens são públicas e permanentes.
+        </div>
+
+        <form id="gossipForm" novalidate>
+            <label for="gossipText">Sua Fofoca</label>
+            <textarea id="gossipText" name="gossipText" placeholder="Digite sua fofoca aqui... (máx. 500 caracteres)" maxlength="500" required aria-describedby="charCount"></textarea>
+            <div class="char-count" id="charCount">0 / 500</div>
+            <button type="submit">Publicar Anonimamente</button>
+        </form>
+
+        <section class="gossip-list" id="gossipsContainer">
+            <p class="empty-state">Nenhuma fofoca ainda. Seja o primeiro a compartilhar!</p>
+        </section>
+    </main>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true">
+        </div>
+
+    <script>
+        // --- AUTHENTICATION CHECK (MUST RUN FIRST) ---
+        const AUTH_KEY = 'isAuthenticated'; // Must match the key in login.html
+
+        const checkAppAuthentication = () => {
+            // If the user is NOT authenticated, redirect them to the login page
+            if (localStorage.getItem(AUTH_KEY) !== 'true') {
+                window.location.href = 'login.html';
+            }
+        };
+
+        // Run the authentication check immediately when the script loads
+        // (before DOMContentLoaded for critical early redirect)
+        checkAppAuthentication();
+
+
+        // --- REST OF YOUR SITE'S JAVASCRIPT ---
+
+        // DOM Element References
+        const DOMElements = {
+            gossipForm: document.getElementById('gossipForm'),
+            gossipTextarea: document.getElementById('gossipText'),
+            charCountDisplay: document.getElementById('charCount'),
+            gossipsContainer: document.getElementById('gossipsContainer'),
+            themeToggleButton: document.getElementById('toggleTheme'),
+            logoutButton: document.getElementById('logoutButton'), // New logout button reference
+            body: document.body,
+            toastContainer: document.getElementById('toastContainer')
+        };
+
+        const MAX_CHAR_LENGTH = 500;
+        const STORAGE_KEY = 'anonymousGossips';
+        const THEME_KEY = 'appTheme'; // Match this with login.html
+
+        // --- Utility Functions (Same as before) ---
+
+        const getFromLocalStorage = (key, defaultValue = []) => {
+            try {
+                const data = localStorage.getItem(key);
+                return data ? JSON.parse(data) : defaultValue;
+            } catch (error) {
+                console.error(`Error parsing localStorage key "${key}":`, error);
+                return defaultValue;
+            }
+        };
+
+        const saveToLocalStorage = (key, value) => {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (error) {
+                console.error(`Error saving to localStorage key "${key}":`, error);
+            }
+        };
+
+        const showToast = (message, type = 'success', duration = 3000) => {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            DOMElements.toastContainer.appendChild(toast);
+
+            void toast.offsetWidth;
+
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.addEventListener('transitionend', () => toast.remove(), { once: true });
+            }, duration);
+        };
+
+        const formatGossipDate = (timestamp) => {
+            return new Date(timestamp).toLocaleString('pt-BR', {
+                year: 'numeric',
+                month: 'numeric',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        };
+
+        const sanitizeInput = (text) => {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        };
+
+        // --- Theme Management (Same as before) ---
+
+        const initializeTheme = () => {
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            if (savedTheme === 'dark') {
+                DOMElements.body.classList.add('dark-mode');
+                DOMElements.themeToggleButton.innerHTML = '☀️ Modo Claro';
+            } else {
+                DOMElements.body.classList.remove('dark-mode');
+                DOMElements.themeToggleButton.innerHTML = '🌙 Modo Escuro';
+            }
+        };
+
+        const toggleTheme = () => {
+            DOMElements.body.classList.toggle('dark-mode');
+            const isDarkMode = DOMElements.body.classList.contains('dark-mode');
+            if (isDarkMode) {
+                DOMElements.themeToggleButton.innerHTML = '☀️ Modo Claro';
+                localStorage.setItem(THEME_KEY, 'dark');
+            } else {
+                DOMElements.themeToggleButton.innerHTML = '🌙 Modo Escuro';
+                localStorage.setItem(THEME_KEY, 'light');
+            }
+        };
+
+        // --- Gossip Management (Same as before) ---
+
+        const createGossipElement = (gossip) => {
+            const article = document.createElement('article');
+            article.className = 'gossip';
+            article.setAttribute('data-gossip-id', gossip.id);
+
+            const content = document.createElement('div');
+            content.className = 'gossip-content';
+            content.textContent = gossip.text;
+
+            const timestamp = document.createElement('div');
+            timestamp.className = 'timestamp';
+            timestamp.textContent = formatGossipDate(gossip.timestamp);
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.innerHTML = '🗑️';
+            deleteBtn.title = 'Excluir fofoca';
+            deleteBtn.setAttribute('aria-label', `Excluir fofoca: ${gossip.text.substring(0, 30)}...`);
+            deleteBtn.addEventListener('click', () => deleteGossip(gossip.id));
+
+            article.appendChild(deleteBtn);
+            article.appendChild(content);
+            article.appendChild(timestamp);
+
+            return article;
+        };
+
+        const loadGossips = () => {
+            const gossips = getFromLocalStorage(STORAGE_KEY);
+            DOMElements.gossipsContainer.innerHTML = '';
+
+            if (gossips.length === 0) {
+                const emptyState = document.createElement('p');
+                emptyState.className = 'empty-state';
+                emptyState.textContent = 'Nenhuma fofoca ainda. Seja o primeiro a compartilhar!';
+                DOMElements.gossipsContainer.appendChild(emptyState);
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+            gossips.forEach(gossip => {
+                fragment.appendChild(createGossipElement(gossip));
+            });
+            DOMElements.gossipsContainer.appendChild(fragment);
+        };
+
+        const addGossip = (text) => {
+            const gossips = getFromLocalStorage(STORAGE_KEY);
+            const newGossip = {
+                id: Date.now(),
+                text: sanitizeInput(text),
+                timestamp: Date.now()
+            };
+
+            gossips.unshift(newGossip);
+            saveToLocalStorage(STORAGE_KEY, gossips);
+            loadGossips();
+            showToast('✅ Fofoca publicada com sucesso!', 'success');
+        };
+
+        const deleteGossip = (idToDelete) => {
+            if (!confirm('Tem certeza que deseja excluir esta fofoca? Esta ação não pode ser desfeita.')) {
+                return;
+            }
+
+            let gossips = getFromLocalStorage(STORAGE_KEY);
+            const initialLength = gossips.length;
+            gossips = gossips.filter(gossip => gossip.id !== idToDelete);
+
+            if (gossips.length < initialLength) {
+                saveToLocalStorage(STORAGE_KEY, gossips);
+                loadGossips();
+                showToast('🗑️ Fofoca excluída.', 'success');
+            } else {
+                showToast('❌ Erro: Fofoca não encontrada.', 'error');
+            }
+        };
+
+        // --- Logout Functionality ---
+        const handleLogout = () => {
+            localStorage.removeItem(AUTH_KEY); // Clear authentication status
+            showToast('Sessão encerrada.', 'success');
+            setTimeout(() => {
+                window.location.href = 'login.html'; // Redirect to login page
+            }, 500); // Short delay for toast to show
+        };
+
+
+        // --- Event Listeners ---
+
+        DOMElements.gossipTextarea.addEventListener('input', () => {
+            const currentLength = DOMEElements.gossipTextarea.value.length;
+            DOMElements.charCountDisplay.textContent = `${currentLength} / ${MAX_CHAR_LENGTH}`;
+            if (currentLength > MAX_CHAR_LENGTH * 0.9) {
+                DOMElements.charCountDisplay.style.color = 'var(--primary-color)';
+            } else {
+                DOMElements.charCountDisplay.style.color = 'var(--text-color)';
+            }
+        });
+
+        DOMElements.gossipForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = DOMElements.gossipTextarea.value.trim();
+
+            if (text.length === 0) {
+                showToast('⚠️ Por favor, digite uma fofoca antes de publicar!', 'error');
+                return;
+            }
+
+            addGossip(text);
+            DOMElements.gossipTextarea.value = '';
+            DOMElements.charCountDisplay.textContent = `0 / ${MAX_CHAR_LENGTH}`;
+        });
+
+        DOMElements.themeToggleButton.addEventListener('click', toggleTheme);
+        DOMElements.logoutButton.addEventListener('click', handleLogout); // Attach logout listener
+
+
+        // --- Initial Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeTheme(); // Set theme on page load
+            loadGossips();     // Load gossips on page load
+        });
+    </script>
+</body>
+</html>
